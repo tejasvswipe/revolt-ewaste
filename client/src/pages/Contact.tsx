@@ -59,41 +59,18 @@ export default function Contact() {
         </div>
       </header>
 
-      <section className="relative border-b-2 border-[#101313] bg-[#101313] py-20 text-[#f3f0e8] md:py-28">
-        <div className="container relative">
-          <div className="absolute right-0 top-0 hidden rotate-6 border-2 border-[#18d7c1] px-4 py-3 mono text-[10px] uppercase text-[#18d7c1] md:block">
-            FOUNDER / CEO
-          </div>
-
-          <div className="eyebrow mb-8 text-[#18d7c1]">CONTACT / INQUIRY FORM</div>
-
-          <h1 className="display max-w-[830px] text-[clamp(58px,11vw,150px)] leading-[.83]">
-            ReVolt presents
-            <br />
-            <span className="font-serif font-normal italic text-[#18d7c1]">Tejasv Sahu</span>
-            <br />
-            Founder &amp; CEO
-            <br />
-            ReVolt AI
-          </h1>
-
-          <div className="mt-12 grid max-w-[760px] gap-8 md:grid-cols-[1fr_.7fr] md:items-end">
-            <p className="text-2xl font-extrabold uppercase leading-tight">
-              Tejasv Sahu is building ReVolt AI, an AI-enabled IT asset disposition platform focused on making retired enterprise hardware secure, traceable, and auditable. ReVolt AI combines secure collection, verified data erasure, chain-of-custody tracking, and serialized evidence into a unified workflow — turning e-waste disposal from a fragmented process into a provable digital record.
-            </p>
-            <p className="mono text-[10px] uppercase tracking-[.12em] text-[#8d938d]">
-              evidence-first / secure / serialized / auditable
-            </p>
-          </div>
+      <section className="border-b-4 border-[#18d7c1] bg-[#101313] py-10 text-[#f3f0e8] md:py-16">
+        <div className="container">
+          <h1 className="display max-w-4xl text-[clamp(42px,7vw,96px)] leading-none">Where will your next batch of laptops go?</h1>
+          <p className="mt-5 max-w-xl text-lg">Talk to Tejasv Sahu and the ReVolt team about a collection pilot, repair partnership or recovery route.</p>
+          <a href="#pilot" className="mt-6 inline-block bg-[#18d7c1] px-5 py-3 font-bold text-black">Write to the pilot team</a>
         </div>
-
-        <div className="pointer-events-none absolute -bottom-5 right-[11%] h-10 w-10 animate-pulse border-2 border-[#e8f05a] bg-[#e8f05a]" />
       </section>
 
       <section className="border-b-2 border-[#101313] py-16 md:py-24">
         <div className="container grid gap-12 lg:grid-cols-[.68fr_1.32fr]">
           <aside>
-            <div className="eyebrow mb-5 text-[#149f92]">01 / CONTACT NODE / REVOLT AI</div>
+            <div className="eyebrow mb-5 text-[#149f92]">Contact ReVolt</div>
 
             <h2 className="display text-5xl md:text-7xl">
               START
@@ -104,7 +81,7 @@ export default function Contact() {
             </h2>
 
             <p className="mt-6 max-w-[330px] text-sm leading-relaxed text-[#4f5753]">
-              Tell us how your team retires hardware and which records you need after pickup. The proposed first cohort targets 100 assets to test custody tracking, erasure evidence and cost per device.
+              Tell us how your team retires hardware and which records you need after pickup. The proposed first cohort targets 100 assets to test custody tracking, erasure evidence and the final destination of each device.
             </p>
 
             <div className="mt-10 space-y-5">
@@ -144,24 +121,24 @@ export default function Contact() {
 
               <form id="pilot" onSubmit={submit} className="grid gap-4 md:grid-cols-2">
                 <label className="text-xs font-bold uppercase">
-                  Name / Your name
+                  Your name
                   <input required name="name" placeholder="Your name" className="mt-2 w-full border-2 border-[#101313] bg-[#f3f0e8] p-3 text-sm outline-none focus:border-[#149f92]" />
                 </label>
                 <label className="text-xs font-bold uppercase">
-                  Email / Work email
+                  Work email
                   <input required name="email" type="email" placeholder="you@company.com" className="mt-2 w-full border-2 border-[#101313] bg-[#f3f0e8] p-3 text-sm outline-none focus:border-[#149f92]" />
                 </label>
                 <label className="text-xs font-bold uppercase">
-                  Company / Organization
+                  Organization
                   <input required name="company" placeholder="Company or organization" className="mt-2 w-full border-2 border-[#101313] bg-[#f3f0e8] p-3 text-sm outline-none focus:border-[#149f92]" />
                 </label>
                 <label className="text-xs font-bold uppercase">
-                  Phone / Contact number
-                  <input required name="phone" placeholder="+91 XXXXX XXXXX" className="mt-2 w-full border-2 border-[#101313] bg-[#f3f0e8] p-3 text-sm outline-none focus:border-[#149f92]" />
+                  Contact number
+                  <input required type="tel" autoComplete="tel" name="phone" placeholder="+91 XXXXX XXXXX" className="mt-2 w-full border-2 border-[#101313] bg-[#f3f0e8] p-3 text-sm outline-none focus:border-[#149f92]" />
                 </label>
                 <label className="text-xs font-bold uppercase md:col-span-2">
-                  Message / Tell us what you need
-                  <textarea required name="message" rows={4} placeholder="Tell us about your retired IT assets, data-erasure requirements, e-waste workflow, pilot opportunity, partnership, or investment interest." className="mt-2 w-full resize-y border-2 border-[#101313] bg-[#f3f0e8] p-3 text-sm outline-none focus:border-[#149f92]" />
+                  How can we help?
+                  <textarea required name="message" rows={4} placeholder="What devices are you retiring, roughly how many, and what would you like to happen to them?" className="mt-2 w-full resize-y border-2 border-[#101313] bg-[#f3f0e8] p-3 text-sm outline-none focus:border-[#149f92]" />
                 </label>
 
                 <div className="flex flex-col items-start justify-between gap-4 border-t-2 border-[#101313] pt-4 sm:flex-row sm:items-center md:col-span-2">

@@ -3,11 +3,10 @@ import { useRef, useState } from "react";
 import { useAuth } from "@/_core/hooks/useAuth";
 import { startLogin } from "@/const";
 import { trpc } from "@/lib/trpc";
-import { ArrowDownRight, ArrowRight, Check, ChevronDown, CircleDot, FileText, Menu, ScanLine, ShieldCheck, UploadCloud, X } from "lucide-react";
-import { toast } from "sonner";
+import { ArrowDownRight, ArrowRight, Check, ChevronDown, FileText, Menu, ScanLine, ShieldCheck, UploadCloud, X } from "lucide-react";
+
 import { Link } from "wouter";
 
-const heroVisual = "/manus-storage/revolt-hero-device-evidence_efc1d481.png";
 const kioskVisual = "/manus-storage/revolt-kiosk-ad_c15a79f8.png";
 const mark = "/manus-storage/revolt-logo-black-white-transparent_03e12a00.png";
 
@@ -68,7 +67,7 @@ export default function Home() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [faq, setFaq] = useState<number | null>(0);
   const scrollTo = (id: string) => { document.getElementById(id)?.scrollIntoView({ behavior: "smooth" }); setMenuOpen(false); };
-  const pilot = () => toast("Pilot request pathway is in development — connect with the ReVolt team to discuss validation.");
+  const pilot = () => window.location.assign("/contact#pilot");
 
   return <main className="noise min-h-screen bg-[#f3f0e8]">
     <header className="sticky top-0 z-50 border-b-2 border-[#101313] bg-[#f3f0e8]/95 backdrop-blur-sm">
@@ -80,21 +79,29 @@ export default function Home() {
           {[['01', 'Why now', 'problem'], ['02', 'Workflow', 'workflow'], ['03', 'Evidence', 'evidence'], ['04', 'Kiosk', 'kiosk']].map(([n, label, id]) => <button key={id} onClick={() => scrollTo(id)} className="pressable nav-index mono text-[10px] font-bold uppercase tracking-[.14em] transition-colors hover:text-[#149f92]"><span className="mr-2 text-[#149f92]">{n}</span>{label}</button>)}
           <Link href="/contact" className="brutal-chip">Contact</Link>
         </nav>
-        <div className="flex items-center gap-4"><button className="pressable hidden border-2 border-[#101313] bg-[#e8f05a] px-4 py-2 text-[11px] font-bold uppercase tracking-[.1em] shadow-[4px_4px_0_#101313] transition-transform hover:translate-x-[2px] hover:translate-y-[2px] sm:block" onClick={pilot}>Request a pilot</button><button className="pressable md:hidden" onClick={() => setMenuOpen(!menuOpen)} aria-label="Open navigation">{menuOpen ? <X /> : <Menu />}</button></div>
+        <div className="flex items-center gap-4"><button className="pressable hidden border-2 border-[#101313] bg-[#e8f05a] px-4 py-2 text-[11px] font-bold uppercase tracking-[.1em] shadow-[4px_4px_0_#101313] transition-transform hover:translate-x-[2px] hover:translate-y-[2px] sm:block" onClick={pilot}>Request a pilot</button><button className="pressable md:hidden" onClick={() => setMenuOpen(!menuOpen)} aria-label={menuOpen ? "Close navigation" : "Open navigation"} aria-expanded={menuOpen}>{menuOpen ? <X /> : <Menu />}</button></div>
       </div>
       {menuOpen && <div className="container border-t-2 border-[#101313] py-4 md:hidden">{[["01", "Why now", "problem"], ["02", "Workflow", "workflow"], ["03", "Evidence", "evidence"], ["04", "Kiosk", "kiosk"]].map(([n, label, id]) => <button key={id} onClick={() => scrollTo(id)} className="pressable mono block border-b border-[#101313]/30 py-3 text-left text-xs font-bold uppercase"><span className="mr-3 text-[#149f92]">{n}</span>{label}</button>)}</div>}
     </header>
 
     <section id="top" className="border-b-2 border-[#101313] bg-[#101313] text-[#f3f0e8]">
-      <div className="container grid min-h-[720px] items-center gap-10 py-16 lg:grid-cols-[.84fr_1.16fr] lg:py-20">
+      <div className="container grid  items-center gap-10 py-16 lg:grid-cols-[.84fr_1.16fr] lg:py-20">
         <div className="relative z-10 max-w-[620px]">
-          <div className="mb-8 flex items-center gap-4"><span className="grid h-14 w-14 shrink-0 place-items-center bg-[#f3f0e8] p-2"><img src={mark} alt="ReVolt AI logo" className="h-full w-full object-contain" /></span><div className="eyebrow text-[#18d7c1]">ReVolt AI / Evidence infrastructure / 2026</div></div>
-          <h1 className="display max-w-[650px] text-[clamp(56px,8vw,122px)]">THE<br /><span className="text-[#18d7c1]">EVIDENCE</span><br />LAYER<br /><span className="text-[#e8f05a]">FOR E-WASTE</span></h1>
-          <p className="mt-9 max-w-[530px] text-lg leading-relaxed text-[#c8cbc2]">AI-enabled IT asset disposition for secure collection, verified data erasure, and serialized compliance evidence.</p>
-          <div className="mt-8 flex flex-wrap gap-5"><CTA onClick={pilot}>Request a pilot</CTA><button onClick={() => scrollTo("workflow")} className="pressable inline-flex items-center gap-2 border-b-2 border-[#18d7c1] pb-2 text-[13px] font-bold uppercase tracking-[.08em] text-[#f3f0e8]">See how it works <ArrowDownRight size={16} className="text-[#18d7c1]" /></button></div>
-          <p className="mono mt-12 text-[11px] uppercase tracking-[.1em] text-[#8d938d]">Every retired device should leave proof.</p>
+          <p className="mb-5 font-semibold text-[#18d7c1]">IT asset retirement · Pilot prototype</p>
+          <h1 className="text-[clamp(2.6rem,5vw,5rem)] font-bold leading-[1.02] tracking-tight">What happened to this laptop after pickup?</h1>
+          <p className="my-6 max-w-lg text-lg text-[#d8dedb]">Follow one retired laptop from collection to erasure review. Every handoff belongs to the same device record.</p>
+          <CTA onClick={pilot}>Discuss a pilot</CTA>
         </div>
-        <div className="relative lg:-mr-20"><div className="absolute -left-3 top-7 z-10 border-2 border-[#101313] bg-[#e8f05a] px-3 py-2 text-[10px] font-bold uppercase text-[#101313] shadow-[5px_5px_0_#18d7c1]">Simulated interface / Demo asset</div><div className="overflow-hidden border-2 border-[#f3f0e8] bg-[#1a201e] shadow-[12px_12px_0_#18d7c1]"><img src={heroVisual} alt="Abstract visual of a device becoming a verified evidence record" className="h-[390px] w-full object-cover opacity-90 lg:h-[500px]" /></div><div className="mt-5 flex items-center justify-between mono text-[10px] uppercase tracking-[.13em] text-[#8d938d]"><span>RV-2026-000184</span><span className="flex items-center gap-2 text-[#18d7c1]"><CircleDot size={11} /> Verified / simulated</span></div></div>
+        <article className="border-l-4 border-[#18d7c1] bg-[#f3f0e8] p-6 text-[#101313] sm:p-10">
+          <p className="mono text-sm">Sample record · RV-2026-000184</p>
+          <h2 className="my-4 text-3xl font-bold">Retired laptop</h2>
+          <dl className="space-y-3 border-y border-black/20 py-5">
+            <dt>Last recorded handoff</dt><dd className="font-bold">Processing team received the device</dd>
+            <dt>Erasure review</dt><dd className="font-bold">Verification recorded · Certificate planned</dd>
+          </dl>
+          <details className="mt-4"><summary className="cursor-pointer py-2 font-bold">Inspect custody event</summary><p className="py-2">Sample event EVD-003 records the transfer from collection to processing on 14 August. The certificate is a separate step.</p></details>
+          <button className="mt-3 underline" onClick={() => scrollTo("evidence")}>View full sample timeline</button>
+        </article>
       </div>
     </section>
 
@@ -106,9 +113,7 @@ export default function Home() {
 
     <section id="kiosk" className="relative border-b-2 border-[#101313] bg-[#f3f0e8] py-24"><div className="section-rail">04 / PHYSICAL CONTROL POINT / PROTOTYPE</div><div className="container"><div className="grid items-center gap-12 lg:grid-cols-[1.15fr_.85fr]"><div className="order-2 lg:order-1"><div className="overflow-hidden border-2 border-[#101313] bg-[#101313] shadow-[10px_10px_0_#e8f05a]"><img src={kioskVisual} alt="ReVolt AI smart e-waste recycling kiosk" className="h-[360px] w-full object-cover md:h-[480px]" /></div><p className="mono mt-5 text-[10px] font-bold uppercase tracking-[.12em]">Prototype direction / smart kiosk / physical control point</p></div><div className="order-1 lg:order-2"><div className="eyebrow mb-5">04 / Scaling hook</div><h2 className="display text-5xl md:text-7xl">THE<br /><span className="text-[#e8f05a]">SMART</span><br />KIOSK</h2><p className="mt-8 max-w-[420px] text-xl font-bold leading-tight">Physical intake. Digital evidence from second zero.</p><div className="mt-8 space-y-4">{[["DECENTRALIZED INTAKE", "Assets collected at the point of origin."], ["INSTANT IDENTIFICATION", "Device scanned and registered immediately."], ["DIGITAL TWIN", "Every asset receives a digital record."], ["LOWER FRICTION", "A shorter path from drop-off to evidence."]].map(([title, text]) => <div key={title} className="border-t-2 border-[#101313] pt-3"><div className="text-xs font-extrabold uppercase">{title}</div><div className="mt-1 text-sm">{text}</div></div>)}</div></div></div></div></section>
 
-    <section className="relative border-b-2 border-[#101313] bg-[#f3f0e8] py-24"><div className="section-rail">05 / DIGITAL TWIN / RECORD LINK</div><div className="container"><div className="grid gap-12 lg:grid-cols-[.9fr_1.1fr]"><div><div className="eyebrow mb-5 text-[#149f92]">05 / One device. One record.</div><h2 className="display text-5xl md:text-7xl">PHYSICAL<br /><span className="text-[#149f92]">EVENT.</span><br />DIGITAL<br />PROOF.</h2></div><div className="border-2 border-[#101313] bg-[#fffdf7] p-3 shadow-[9px_9px_0_#101313]"><div className="grid-paper relative flex h-[300px] items-center justify-center overflow-hidden bg-[#101313] md:h-[430px]"><div className="absolute left-[12%] top-[22%] h-[46%] w-[42%] skew-y-[-5deg] border-2 border-[#18d7c1] bg-[#202b28] shadow-[8px_8px_0_#18d7c1]"><div className="absolute inset-[10%] border border-[#f3f0e8]/30" /><div className="absolute bottom-[-10px] left-[18%] h-2 w-[64%] bg-[#f3f0e8]" /></div><div className="absolute right-[10%] top-[16%] w-[38%] border-2 border-[#f3f0e8] bg-[#f3f0e8] p-4 text-[#101313] shadow-[7px_7px_0_#e8f05a]"><div className="mono text-[9px] text-[#149f92]">DIGITAL TWIN / SIMULATED</div><div className="mt-7 space-y-3">{["IDENTITY", "CUSTODY", "ERASURE", "CERTIFICATE"].map((row, i) => <div key={row} className="flex justify-between border-b border-[#101313]/20 pb-2 text-[9px] font-bold"><span>{row}</span><span className="text-[#149f92]">{i < 3 ? "LINKED" : "PLANNED"}</span></div>)}</div></div><div className="absolute bottom-5 left-5 mono text-[9px] uppercase tracking-[.12em] text-[#18d7c1]">RV-2026-000184 / RECORD LINKED</div></div><div className="grid grid-cols-2 gap-0 border-t-2 border-[#101313] md:grid-cols-5">{["Identity", "Custody", "Erasure", "Certificate", "Recovery"].map((label, i) => <div key={label} className="border-r border-[#101313] p-3 last:border-0"><div className="mono text-[9px] text-[#149f92]">0{i + 1}</div><div className="mt-4 text-[10px] font-extrabold uppercase">{label}</div></div>)}</div></div></div></div></section>
-
-    <section className="relative border-b-2 border-[#101313] bg-[#f3f0e8] py-24"><div className="section-rail">06 / AI ASSIST / AUTOMATION LAYER</div><div className="container"><div className="grid gap-12 lg:grid-cols-[.65fr_1.35fr]"><div><div className="eyebrow mb-5">06 / AI in the workflow</div><h2 className="display text-5xl md:text-7xl">AI MAKES<br />PHYSICAL<br /><span className="text-[#149f92]">EVIDENCE</span><br />STRUCTURED.</h2></div><div><p className="max-w-[620px] text-2xl font-extrabold leading-tight">Not hype. A practical automation layer for device identity, erasure verification, records, and evidence generation.</p><div className="mt-10 grid gap-3 sm:grid-cols-2">{["Device identification automation", "Compliance automation foundation", "AI-assisted erasure verification", "Structured asset records", "Evidence generation", "Workflow automation"].map((item, i) => <div key={item} className="flex items-center gap-4 border-2 border-[#101313] bg-[#f3f0e8] p-4 shadow-[4px_4px_0_#101313]"><span className="mono text-xs font-bold text-[#149f92]">0{i + 1}</span><span className="text-sm font-bold uppercase">{item}</span></div>)}</div></div></div></div></section>
+    <section className="bg-[#fffdf7] py-14"><div className="container max-w-3xl"><h2 className="text-3xl font-bold">When the erasure report is missing</h2><p className="mt-4">In the proposed pilot, the device stays open for review. A reviewer checks the serial against the report before marking erasure verified. A recorded pickup alone cannot close the case.</p></div></section>
 
     <section className="border-b-2 border-[#101313] bg-[#101313] py-20 text-[#f3f0e8]"><div className="container grid gap-10 lg:grid-cols-[.8fr_1.2fr]"><div><div className="eyebrow mb-5 text-[#18d7c1]">07 / Frequently asked</div><h2 className="display text-5xl md:text-6xl">NO BLIND<br /><span className="text-[#18d7c1]">SPOTS.</span></h2><p className="mt-7 max-w-[350px] text-sm leading-relaxed text-[#aeb4ac]">A few clear answers before the first pilot.</p></div><div>{[["What is ReVolt AI?", "An AI-enabled ITAD workflow for secure collection, verified data erasure, and serialized compliance evidence."], ["Is the kiosk already deployed?", "The kiosk is a prototype direction and scaling hook. The initial validation focus is a lean secure intake, custody, sanitization, certificate, and recycler workflow."], ["Are the asset records real?", "No. The asset record and timeline on this page are simulated interface examples, clearly labeled for demonstration."], ["What is the next step?", "ReVolt is focused on enterprise pilot validation: process real devices, measure unit economics, and ship the software MVP."]].map(([q, a], i) => <div key={q} className="border-b border-[#f3f0e8]/30"><button onClick={() => setFaq(faq === i ? null : i)} className="flex w-full items-center justify-between py-5 text-left text-lg font-bold uppercase"><span>{q}</span><ChevronDown className={`transition-transform ${faq === i ? "rotate-180 text-[#18d7c1]" : ""}`} /></button>{faq === i && <p className="max-w-[650px] pb-6 text-sm leading-relaxed text-[#c8cbc2]">{a}</p>}</div>)}</div></div></section>
 

@@ -104,7 +104,7 @@ export default function Contact() {
             </h2>
 
             <p className="mt-6 max-w-[330px] text-sm leading-relaxed text-[#4f5753]">
-              A direct contact point for enterprise pilots, technology partnerships, investors, and organizations looking to build a more secure and auditable e-waste workflow.
+              Tell us how your team retires hardware and which records you need after pickup. The proposed first cohort targets 100 assets to test custody tracking, erasure evidence and cost per device.
             </p>
 
             <div className="mt-10 space-y-5">
@@ -137,12 +137,12 @@ export default function Contact() {
               <div className="mb-8 flex items-center justify-between gap-4 border-b-2 border-[#101313] pb-4">
                 <div>
                   <div className="eyebrow text-[#149f92]">ReVolt AI / Evidence Layer</div>
-                  <h2 className="mt-2 text-2xl font-extrabold uppercase">Start the next record.</h2>
+                  <h2 className="mt-2 text-2xl font-extrabold uppercase">Request a pilot</h2>
                 </div>
                 <div className="display text-4xl text-[#149f92]">RV</div>
               </div>
 
-              <form onSubmit={submit} className="grid gap-4 md:grid-cols-2">
+              <form id="pilot" onSubmit={submit} className="grid gap-4 md:grid-cols-2">
                 <label className="text-xs font-bold uppercase">
                   Name / Your name
                   <input required name="name" placeholder="Your name" className="mt-2 w-full border-2 border-[#101313] bg-[#f3f0e8] p-3 text-sm outline-none focus:border-[#149f92]" />
